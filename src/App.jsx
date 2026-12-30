@@ -1,15 +1,23 @@
-export default function form(){
-  return(
-    <div>
-      <form action="">
-        
-      </form>
-    </div>
-  );
-}
+import { useState } from "react";
+import Register from "./Register";
+import Login from "./Login";
 
-// 1. Create an email input.
-// 2. Create a password input.
-// 3. Create a Login button.
-// 4. Add a heading: Welcome Back.
-// 5. Add a link: Don't have an account? Register.
+export default function App(){
+
+  let [showRegister,setShowRegister] = useState(false);
+
+
+  let handleRegister = () => {
+    setShowRegister(true);
+  }
+  let handleLogin = () => {
+    setShowRegister(false);
+  }
+
+
+  return(
+    <>
+      {showRegister ? (<Register onLoginClick = {handleLogin}></Register>):<Login onRegisterClick = {handleRegister}></Login>}
+    </>
+  )
+}
